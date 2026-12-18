@@ -1,0 +1,153 @@
+/* The toy's own pieces inside the toolbar (menu headings). They live in the toolbar's shadow
+   root, so they use its colours (--fg, --edge-soft...). */
+
+.menu-heading {
+    align-self: stretch;
+    margin: 10px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--edge-soft);
+    color: var(--fg);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.row:first-child > .menu-heading {
+    margin-top: 0;
+    padding-top: 2px;
+    border-top: 0;
+}
+
+/* The crew board: one row per builder with his trade, stats and what he's doing. */
+
+.crew-board {
+    align-self: stretch;
+    min-width: 250px;
+}
+
+.crew-board ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.crew-board li {
+    padding: 7px 0;
+    border-top: 1px solid var(--edge-soft);
+}
+
+.crew-board li:first-child {
+    border-top: 0;
+}
+
+.crew-board p {
+    margin: 0;
+}
+
+.crew-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--fg);
+    font-size: 13px;
+}
+
+.crew-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.5px var(--fg);
+}
+
+.crew-trade {
+    margin-left: auto;
+    opacity: 0.7;
+    font-size: 12px;
+}
+
+.crew-stats {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px !important;
+    font-size: 11px;
+    color: var(--fg);
+    opacity: 0.85;
+}
+
+.crew-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.crew-stat span {
+    margin-right: 3px;
+}
+
+.crew-stat i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1px solid var(--fg);
+    opacity: 0.45;
+}
+
+.crew-stat i.on {
+    background: var(--fg);
+    opacity: 1;
+}
+
+.crew-stat i.half {
+    background: linear-gradient(90deg, var(--fg) 50%, transparent 50%);
+    opacity: 1;
+}
+
+.crew-doing {
+    margin-top: 3px !important;
+    font-size: 12px;
+    font-style: italic;
+    opacity: 0.75;
+    color: var(--fg);
+}
+
+/* In the Crew menu the board keeps one size whatever the crew, room for the most builders, so
+   the menu doesn't grow over the bar or float off it as builders come and go. It scrolls if the
+   screen is short. Phones show it in the sheet, which scrolls as a whole. */
+.popover .crew-board {
+    width: 280px;
+}
+
+.popover .crew-board ul {
+    height: min(calc(var(--most) * 66px), calc(100vh - 300px));
+    overflow-y: auto;
+}
+
+.popover .crew-board li {
+    box-sizing: border-box;
+    height: 66px;
+}
+
+.crew-doing {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* A big crew in two columns on wide screens. */
+@media (min-width: 900px) {
+    .popover .crew-board {
+        width: 580px;
+    }
+
+    .popover .crew-board ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 66px;
+        align-content: start;
+        column-gap: 20px;
+        height: min(calc(var(--most) * 33px), calc(100vh - 300px));
+    }
+
+    .popover .crew-board li:nth-child(2) {
+        border-top: 0;
+    }
+}
