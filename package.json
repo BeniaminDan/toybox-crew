@@ -1,0 +1,14 @@
+{
+    "name": "crew",
+    "private": true,
+    "description": "A crew of tiny builders stacking blocks into towers, castles and pyramids. It would be a shame if something happened to them.",
+    "type": "module",
+    "scripts": {
+        "postinstall": "node -e \"require('fs').cpSync('node_modules/toybox-kit/src', 'public/vendor/toybar', { recursive: true })\"",
+        "start": "npx serve public",
+        "test": "node --test"
+    },
+    "dependencies": {
+        "toybox-kit": "0.2.1"
+    }
+}
